@@ -1,17 +1,7 @@
 # Construcción de modelos de analítica de textos
 
 ## Sección 1. Documentación del proceso de aprendizaje automático
-- **Tipo de aprendizaje:** Supervisado.  
-- **Variable a predecir:** ODS asociado a cada opinión ciudadana (ODS 1, ODS 3, ODS 4).  
-- **Posibles resultados:** Opiniones clasificadas en una de las tres categorías, con métricas de calidad que validen el desempeño.  
-- **Decisiones:** Los resultados se convierten en recomendaciones sobre dónde focalizar políticas públicas (pobreza, salud o educación).  
-- **Propuesta de valor:** El beneficiario es el Fondo de Población de las Naciones Unidas (UNFPA), que busca automatizar el análisis de opiniones ciudadanas y reducir la carga manual de análisis de texto.  
-- **Fuentes de datos:** Conjunto de opiniones provisto en el curso (archivo {{nombre_dataset}}).  
-- **Simulación de impacto:** Clasificaciones erróneas podrían llevar a priorizar de forma inadecuada políticas sociales; por lo tanto, se maximizó el *f1-macro* para garantizar balance entre clases.  
-- **Uso del modelo:** Por lotes o en tiempo real, dependiendo de la integración en la aplicación.  
-- **Construcción de modelos:** Se entrenaron al menos tres modelos, uno por cada integrante del grupo. El tiempo total de entrenamiento incluyó preprocesamiento, ingeniería de características y validación.  
-- **Ingeniería de características:** Representación de textos mediante TF-IDF, normalización de tokens, eliminación de stopwords y lematización.
-
+[PDF Canvas](docs/canvas.pdf)
 ---
 
 ## Sección 2. Entendimiento y preparación de los datos
