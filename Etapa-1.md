@@ -1,4 +1,4 @@
-# Etapa 1 – Construcción de modelos de analítica de textos
+# Construcción de modelos de analítica de textos
 
 En esta etapa nos enfocamos en el rol de **científicos de datos**, construyendo modelos para clasificar opiniones ciudadanas relacionadas con los ODS 1, 3 y 4.
 
