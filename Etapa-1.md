@@ -2,6 +2,7 @@
 
 ## Sección 1. Documentación del proceso de aprendizaje automático
 [PDF Canvas](docs/canvas.pdf)
+
 ---
 
 ## Sección 2. Entendimiento y preparación de los datos
