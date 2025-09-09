@@ -6,25 +6,28 @@
 ---
 
 ## Sección 2. Entendimiento y preparación de los datos
-El dataset contenía opiniones ciudadanas con etiquetas correspondientes a los ODS. Se realizaron las siguientes acciones:
-- Análisis exploratorio inicial para detectar desbalance de clases.  
-- Limpieza de datos eliminando caracteres especiales y valores nulos.  
-- Tokenización, eliminación de stopwords en español e inglés, y lematización.  
-- Vectorización con TF-IDF para representar los textos como vectores numéricos.  
+El dataset contiene opiniones ciudadanas con etiquetas correspondientes a los ODS. Se realizaron las siguientes acciones:
+- Análisis exploratorio inicial para detectar desbalance de clases.
+- Limpieza de datos eliminando caracteres especiales y valores nulos.
+- Tokenización, eliminación de stopwords en español, y lematización.
+- Vectorización con TF-IDF para representar los textos como vectores numéricos.
 
-{{inserta_aqui_resumen_preparacion}}
+<img width="595" height="413" alt="image" src="https://github.com/user-attachments/assets/e4ab86d7-0952-41b2-9422-ff3f05ee1476" />
+
 
 ---
 
 ## Sección 3. Modelado y evaluación
-Se entrenaron al menos tres modelos de clasificación supervisada:
-1. **{{algoritmo1}}** – trabajado por {{nombre_integrante1}}.  
-2. **{{algoritmo2}}** – trabajado por {{nombre_integrante2}}.  
-3. **{{algoritmo3}}** – trabajado por {{nombre_integrante3}}.  
+Se entrenaron 5 modelos de clasificación supervisada:
+### 1. **{{algoritmo1}}** – trabajado por {{nombre_integrante1}}.
+  
+### 2. **{{algoritmo2}}** – trabajado por {{nombre_integrante2}}.  
 
-Cada modelo se evaluó mediante validación cruzada de 5 pliegues, calculando métricas como *accuracy* y *f1-macro*.  
+### 3. **LinearSVC** – trabajado por Juan Hernández.  
+El LinearSVC (Support Vector Classifier lineal) es un modelo de clasificación supervisada basado en máquinas de soporte vectorial (SVM). Su objetivo principal es encontrar un hiperplano que separe de la mejor manera posible las clases en el espacio de características, maximizando el margen entre los puntos de datos más cercanos a dicho hiperplano (los llamados vectores de soporte). A diferencia de otros algoritmos, LinearSVC es especialmente eficiente cuando los datos tienen una alta dimensionalidad, como ocurre en problemas de texto donde cada palabra puede representar una característica distinta. Este modelo utiliza un parámetro de regularización C, que controla el equilibrio entre lograr un margen amplio (generalización) y clasificar correctamente todos los ejemplos de entrenamiento (ajuste). Además, permite manejar clases desbalanceadas mediante el parámetro class_weight, asignando más peso a las clases con menos ejemplos. En general, LinearSVC es rápido, escalable y adecuado para conjuntos de datos grandes y dispersos.
 
-El mejor desempeño lo obtuvo un **LinearSVC** con balance de clases, alcanzando un *f1-macro* de **0.9812**.
+<img width="643" height="527" alt="image" src="https://github.com/user-attachments/assets/55cb8224-2032-425e-98a7-716d7e66a8f8" />
+
 
 ---
 
