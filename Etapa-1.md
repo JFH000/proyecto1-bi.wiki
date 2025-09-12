@@ -29,6 +29,10 @@ El LinearSVC (Support Vector Classifier lineal) es un modelo de clasificación s
 <img width="643" height="527" alt="image" src="https://github.com/user-attachments/assets/55cb8224-2032-425e-98a7-716d7e66a8f8" />
 
 
+### 4. **{{algoritmo4}}** – trabajado por {{nombre_integrante2}}.  
+
+### 5. **{{algoritmo5}}** – trabajado por {{nombre_integrante2}}.  
+
 ---
 
 ## Sección 4. Resultados
