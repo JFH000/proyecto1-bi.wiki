@@ -65,11 +65,19 @@ Este texto al no contener stopwords, signos, ... Queda listo para que un modelo 
 
 Se entrenaron 4 modelos de clasificación supervisada:
 
-## 3.1 **KNN** – trabajado por {{nombre_integrante}}.
-{{}}
+## 3.1 **KNN** – trabajado por Jeronimo Arnulfo Pineda.
 
-## 3.2 **Random Forest** – trabajado por {{nombre_integrante}}.
-{{}}
+Es un método de aprendizaje supervisado que clasifica o predice valores basándose en la proximidad entre datos. Su idea central es que un punto nuevo se asigna a la clase (en clasificación) o al valor promedio (en regresión) de sus k vecinos más cercanos, calculados mediante una métrica de distancia (como la euclidiana). Es un modelo sencillo, intuitivo y no paramétrico, lo que significa que no hace supuestos fuertes sobre la distribución de los datos, aunque puede volverse costoso en tiempo de cómputo cuando el conjunto de datos es muy grande.
+
+<img width="643" height="527" alt="image" src="https://github.com/user-attachments/assets/3d72361a-1180-4ce7-b43f-076e25c35a8f" />
+
+
+## 3.2 **Random Forest** – trabajado por David Elias Forero.
+
+Random Forest es un algoritmo de aprendizaje automático basado en el método de ensamble, que combina múltiples árboles de decisión para mejorar la precisión y reducir el riesgo de sobreajuste. Funciona construyendo muchos árboles de manera independiente, cada uno entrenado con muestras aleatorias de los datos y un subconjunto aleatorio de características. Luego, para clasificar o predecir, el modelo toma el voto mayoritario (en clasificación) o el promedio (en regresión) de los resultados de todos los árboles. Gracias a esta técnica, Random Forest suele ser robusto, manejar bien datos con ruido y ofrecer buenas métricas sin necesidad de mucho ajuste de parámetros.
+
+<img width="643" height="527" alt="image" src="https://github.com/user-attachments/assets/bf280ee8-b6e6-4aad-b2fa-3d7654eecd01" />
+
 
 ## 3.3 **Logistic Regresion** – trabajado por Juan Hernández
 
@@ -94,7 +102,7 @@ Es un modelo de clasificación basado en las máquinas de vectores de soporte (S
 
 En este caso, la selección del mejor modelo se realizará con base en el F1-score macro, métrica que permite evaluar el desempeño de manera equilibrada en contextos de clasificación multiclase o con clases desbalanceadas. A diferencia de la exactitud (accuracy), que puede verse sesgada por la clase mayoritaria, el F1-score macro calcula el F1-score de cada clase de forma independiente y luego obtiene su promedio, dándole la misma importancia a todas las clases sin considerar su tamaño. De esta manera, el modelo elegido será aquel que presente el mayor promedio del F1-score macro en los distintos pliegues de la validación cruzada (mean_test_score), lo que garantiza una evaluación más justa y representativa del rendimiento general.
 
-Se utilizó un pipeline con los 4 modelos expuestos anteriormente (MultinomialNB, LogisticRegression, KNeighborsClassifier y RandomForestClassifier) y otros 2 (MultinomialNB y DecisionTreeClassifier). Utilizando un GridSearchCV, los modelos se evaluaron con diferentes parámetros sumando en total 565 fits, obteniendo este top 10 fits organizados por mean_test_score:
+Se utilizó un pipeline con los 4 modelos expuestos anteriormente (LinearSVC, LogisticRegression, KNeighborsClassifier y RandomForestClassifier) y otros 2 (MultinomialNB y DecisionTreeClassifier). Utilizando un GridSearchCV, los modelos se evaluaron con diferentes parámetros sumando en total 565 fits, obteniendo este top 10 fits organizados por mean_test_score:
 
 | rank_test_score | mean_test_score | std_test_score | params |
 |-----------------|----------------|----------------|--------|
