@@ -258,7 +258,7 @@ Nota: Al ser un modelo de IA, puede cometer errores, por lo que estos resultados
 
 ## 4.4 Video
 
-
+https://github.com/user-attachments/assets/994172a1-0fe7-49bd-848b-48cf6ae52de3
 
 ---
 
