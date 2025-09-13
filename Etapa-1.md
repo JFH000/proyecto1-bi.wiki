@@ -26,6 +26,15 @@ Según [help.imbd.com](https://help.imdb.com/article/contribution/contribution-i
 
 El filtrado por longitud de opiniones no se realiza porque la extensión de un comentario no determina su calidad ni relevancia; de hecho, reseñas breves pueden aportar información clara y valiosa, mientras que textos extensos pueden ser redundantes o irrelevantes. Además, aplicar este criterio introduce un sesgo al favorecer ciertos estilos de escritura y puede llevar a la pérdida de información significativa.
 
+Top 10 palabras más comunes por categoría:
+
+<img width="703" height="394" alt="image" src="https://github.com/user-attachments/assets/2bd7c4bb-a748-4174-9c1c-481bb39b4643" />
+<img width="709" height="394" alt="image" src="https://github.com/user-attachments/assets/84e76e55-2fa5-43c1-8686-bad2303ab087" />
+<img width="722" height="395" alt="image" src="https://github.com/user-attachments/assets/950e0e67-7101-4f9b-9e36-c71831c9d686" />
+
+
+Se nota que las palabras más frecuentes de cada categoria están fuertemente relacionadas con la categoría (educ con Educación de calidad, salud con Salud y bienestar, pobrez con Fin de la pobreza), esto puede significar un sobreajuste ya que son muy frecuentes frente a otras del top.
+
 ## 2.2 Limpieza
 
 Para la limpieza, se utilizó la libreria [nltk](https://www.nltk.org/) (Natural Language Toolkit). Una versión anterior de la limpieza se hizo utilizando [spaCy](https://spacy.io/), pero se decidió dejar nltk porque, además de ofrecer una amplia colección de herramientas básicas y corpus integrados que facilitan el preprocesamiento, en las pruebas realizadas se obtuvieron mejores ajustes y resultados más consistentes en el análisis de las opiniones.
@@ -49,16 +58,16 @@ Se entrenaron 4 modelos de clasificación supervisada:
 
 ## 3.3 **Logistic Regresion** – trabajado por Juan Hernández
 
-Es un modelo de clasificación supervisada que se utiliza para predecir la probabilidad de que una observación pertenezca a una clase determinada. A diferencia de la regresión lineal, en lugar de predecir valores continuos, aplica la función sigmoide (logística) para transformar una combinación lineal de las variables de entrada en un valor entre 0 y 1, interpretado como probabilidad. Con un umbral (por ejemplo 0.5), se decide la clase final. Es ampliamente usada por su simplicidad, eficiencia y porque permite interpretar fácilmente la importancia de cada variable en la predicción.
+Es un modelo de clasificación supervisada que se utiliza para predecir la probabilidad de que una observación pertenezca a una clase determinada. A diferencia de la regresión lineal, en lugar de predecir valores continuos, aplica la función sigmoide (logística) para transformar una combinación lineal de las variables de entrada en un valor entre 0 y 1, interpretado como probabilidad. Con un umbral, se decide la clase final. Es ampliamente usada por su simplicidad, eficiencia y porque permite interpretar fácilmente la importancia de cada variable en la predicción.
 
-<img width="643" height="527" alt="image" src="https://github.com/user-attachments/assets/58c9c8f0-6efe-4b6b-9d0b-0bbe089ee5c1" />
+<img width="643" height="527" alt="image" src="https://github.com/user-attachments/assets/6ff0f869-a17c-4b89-8d9f-5861634d49eb" />
 
 
 ## 3.4 **LinearSVC** – trabajado por Juan Hernández.
 
 Es un modelo de clasificación basado en las máquinas de vectores de soporte (SVM) que busca encontrar un hiperplano lineal óptimo que separe las clases en los datos. Su objetivo es maximizar el margen, es decir, la distancia entre el hiperplano y los puntos más cercanos de cada clase (llamados vectores de soporte). Al enfocarse en un límite de decisión lineal, es eficiente en problemas de alta dimensionalidad como el procesamiento de texto, y permite manejar datos desbalanceados mediante el uso de pesos en las clases.
 
-<img width="643" height="527" alt="image" src="https://github.com/user-attachments/assets/67f0fbec-a315-4b47-beee-2b7d46527036" />
+<img width="643" height="527" alt="image" src="https://github.com/user-attachments/assets/a2423aed-cd44-4eae-9240-e1adea63056a" />
 
 ---
 
@@ -85,27 +94,38 @@ Se utilizó un pipeline con los 4 modelos expuestos anteriormente (MultinomialNB
 | 8  | 0.9761328463341503 | 0.0040071027767905444 | {'clf': LinearSVC(random_state=42), 'clf__C': 10, 'clf__class_weight': 'balanced'} |
 | 10 | 0.9760774096007335 | 0.0069908762632192555 | {'clf': LogisticRegression(max_iter=1000, random_state=42), 'clf__C': 1, 'clf__class_weight': 'balanced', 'clf__penalty': 'l2'} |
 
+**Mejor Fit**
+| Paso           | Modelo / Parámetro                    | Valor                             |
+|----------------|-------------------------------------|----------------------------------|
+| Vectorización  | TfidfVectorizer                      | -                                |
+| Clasificador   | LinearSVC                            | C=1, class_weight='balanced', random_state=42 |
+| Mejor parámetro| clf                                  | LinearSVC(random_state=42)       |
+| Mejor parámetro| clf__C                               | 1                                |
+| Mejor parámetro| clf__class_weight                    | 'balanced'                       |
 
 
+**Resultados del mejor fit**
+| Métrica           | Valor              |
+|------------------|------------------|
+| F1-macro (train) | 1.0              |
+| F1-macro (CV mean)| 0.9796981886367518 |
+| F1-macro (test)  | 0.9614868802930822 |
 
-que permita a la organización comprenderlos, 
-haciendo énfasis en el análisis de las métricas de calidad arrojadas por los modelos 
-utilizados y cómo aportan en la consecución de los objetivos del negocio.  
+La diferencia entre train (1.0) y test (0.96) indica que el modelo memoriza parcialmente los datos de entrenamiento, lo cual es normal debido a que los textos presentan palabras comunes muy distintivas (en el punto 4.2 se verá el peso que le da el modelo a las palabras más comunes)
 
-## 4.2 Análisis de las palabras identificadas para relacionar las opiniones con los ODS 
+La caída de 0.04 puntos no es alarmante, pero sí es evidencia de que el train es demasiado perfecto.
 
-### 4.2.1 Fin de la pobreza (ODS 1)
-<img width="727" height="547" alt="image" src="https://github.com/user-attachments/assets/ea976cd7-cff8-4a09-b2f3-08ca73286ab5" />
+El CV y el test son altos (>0.95), lo que indica que el modelo mantiene un rendimiento excelente en datos no vistos, aunque hay un ligero decrecimiento que confirma la presencia de algo de sobreajuste.
 
-
-### 4.2.1 Salud y bienestar (ODS 3)
-
-<img width="736" height="547" alt="image" src="https://github.com/user-attachments/assets/296fdf8a-385b-4aac-a4e1-01a969626a64" />
+El f1 es tan alto debido a que las categorías de ODS tienen vocabulario muy discriminante (revisar top 10 palabras de cada categoría en el punto 2.1).
 
 
-### 4.2.1 Educación de calidad (ODS 4)
+## 4.2 Análisis de las palabras identificadas
+<img width="727" height="471" alt="image" src="https://github.com/user-attachments/assets/e8dafb07-6c88-4c02-aaf8-0858c9162f01" />
+<img width="736" height="471" alt="image" src="https://github.com/user-attachments/assets/b67d4603-7f55-4616-b2bc-2b6e1f242d8d" />
+<img width="722" height="471" alt="image" src="https://github.com/user-attachments/assets/70f5f71a-3d7d-47fd-a5b5-953da2d142c2" />
 
-<img width="722" height="548" alt="image" src="https://github.com/user-attachments/assets/ccd58d6d-9c2b-4a4d-b88d-60e41bbe938e" />
+Comparando estos gráficos de barra con los hechos en el punto 2.1, se nota que la palabra con mayor peso es la más frecuente, pero esto no pasa con las otras palabras más frecuentes. Esto indica el sobreajuste del modelo debido a que los datos son muy perfectos.
 
 ## 4.3 Datos de prueba compartidos
 
