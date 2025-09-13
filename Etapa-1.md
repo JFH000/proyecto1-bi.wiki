@@ -69,28 +69,107 @@ Se entrenaron 4 modelos de clasificación supervisada:
 
 Es un método de aprendizaje supervisado que clasifica o predice valores basándose en la proximidad entre datos. Su idea central es que un punto nuevo se asigna a la clase (en clasificación) o al valor promedio (en regresión) de sus k vecinos más cercanos, calculados mediante una métrica de distancia (como la euclidiana). Es un modelo sencillo, intuitivo y no paramétrico, lo que significa que no hace supuestos fuertes sobre la distribución de los datos, aunque puede volverse costoso en tiempo de cómputo cuando el conjunto de datos es muy grande.
 
+| Elemento                 | Detalle                                                                 |
+|---------------------------|-------------------------------------------------------------------------|
+| Mejor modelo       | KNeighborsClassifier(n_neighbors=10, weights='distance')                |
+| Mejores parámetros        | {'clf__n_neighbors': 10, 'clf__weights': 'distance'}                    |
+| Mejor F1-macro en CV      | 0.9583491610670019                                                    |
+
+Resultados de predicciones con los datos de test:
+
+| Métrica              | Valor              |
+|----------------------|--------------------|
+| Accuracy             | 0.9471947194719472 |
+| Precision (Macro)    | 0.9437944300659029 |
+| Precision (Weighted) | 0.948244486515675  |
+| Recall (Macro)       | 0.9407655423280423 |
+| Recall (Weighted)    | 0.9471947194719472 |
+| F1 (Macro)           | 0.9418708274370435 |
+| F1 (Weighted)        | 0.9472394434625198 |
+
 <img width="643" height="527" alt="image" src="https://github.com/user-attachments/assets/3d72361a-1180-4ce7-b43f-076e25c35a8f" />
 
+El modelo alcanza un accuracy del 94.7%, lo que demuestra un desempeño sólido en la tarea de clasificación. Las métricas macro (precisión, recall y F1 alrededor del 94%) indican que el rendimiento es balanceado entre las distintas clases, sin sesgos marcados hacia alguna categoría en particular. Sin embargo, el recall macro ligeramente menor (94.0%) sugiere que el modelo puede estar dejando escapar algunos casos positivos en ciertas clases. Aun así, al mantener valores muy consistentes entre todas las métricas, se concluye que el modelo ofrece un buen equilibrio entre precisión y cobertura, siendo confiable para el problema planteado.
 
 ## 3.2 **Random Forest** – trabajado por David Elias Forero.
 
 Random Forest es un algoritmo de aprendizaje automático basado en el método de ensamble, que combina múltiples árboles de decisión para mejorar la precisión y reducir el riesgo de sobreajuste. Funciona construyendo muchos árboles de manera independiente, cada uno entrenado con muestras aleatorias de los datos y un subconjunto aleatorio de características. Luego, para clasificar o predecir, el modelo toma el voto mayoritario (en clasificación) o el promedio (en regresión) de los resultados de todos los árboles. Gracias a esta técnica, Random Forest suele ser robusto, manejar bien datos con ruido y ofrecer buenas métricas sin necesidad de mucho ajuste de parámetros.
 
+| Elemento                 | Detalle                                                                 |
+|---------------------------|-------------------------------------------------------------------------|
+| Mejor Modelo| RandomForestClassifier(class_weight='balanced', n_estimators=200, random_state=42) |
+| Mejores parámetros        | {'clf__class_weight': 'balanced', 'clf__max_depth': None, 'clf__min_samples_leaf': 1, 'clf__n_estimators': 200} |
+| Mejor F1-macro en CV      | 0.9692913326329851                                                      |
+
+Resultados de predicciones con los datos de test:
+
+| Métrica              | Valor              |
+|----------------------|--------------------|
+| Accuracy             | 0.9504950495049505 |
+| Precision (Macro)    | 0.9496838100461004 |
+| Precision (Weighted) | 0.9505846404763526 |
+| Recall (Macro)       | 0.9404555224867724 |
+| Recall (Weighted)    | 0.9504950495049505 |
+| F1 (Macro)           | 0.9446803153642125 |
+| F1 (Weighted)        | 0.9502670789778552 |
+
 <img width="643" height="527" alt="image" src="https://github.com/user-attachments/assets/bf280ee8-b6e6-4aad-b2fa-3d7654eecd01" />
 
+Estos resultados muestran que el modelo tiene un accuracy del 95%, lo cual indica un desempeño global alto. Las métricas macro (precisión, recall y F1 alrededor del 94–95%) reflejan un rendimiento bastante equilibrado entre todas las clases, aunque con una ligera caída en el recall macro (94%), lo que sugiere que en algunas clases puede estar dejando pasar ciertos casos. Las métricas weighted, muy cercanas al accuracy, confirman que el buen desempeño se mantiene considerando la distribución de las clases.
 
 ## 3.3 **Logistic Regresion** – trabajado por Juan Hernández
 
 Es un modelo de clasificación supervisada que se utiliza para predecir la probabilidad de que una observación pertenezca a una clase determinada. A diferencia de la regresión lineal, en lugar de predecir valores continuos, aplica la función sigmoide (logística) para transformar una combinación lineal de las variables de entrada en un valor entre 0 y 1, interpretado como probabilidad. Con un umbral, se decide la clase final. Es ampliamente usada por su simplicidad, eficiencia y porque permite interpretar fácilmente la importancia de cada variable en la predicción.
 
+| Elemento                 | Detalle                                                                 |
+|---------------------------|-------------------------------------------------------------------------|
+| Mejor Modelo       | LogisticRegression(C=10, class_weight='balanced', max_iter=1000, random_state=42) |
+| Mejores parámetros        | {'clf__C': 10, 'clf__class_weight': 'balanced', 'clf__penalty': 'l2'}   |
+| Mejor F1-macro en CV      | 0.9779553070912854                                                      |
+
+Resultados de predicciones con los datos de test:
+
+| Métrica              | Valor              |
+|----------------------|--------------------|
+| Accuracy             | 0.9735973597359736 |
+| Precision (Macro)    | 0.9696278978343565 |
+| Precision (Weighted) | 0.9736666317504136 |
+| Recall (Macro)       | 0.968832671957672  |
+| Recall (Weighted)    | 0.9735973597359736 |
+| F1 (Macro)           | 0.9692058772431685 |
+| F1 (Weighted)        | 0.9736065612711705 |
+
+
 <img width="643" height="527" alt="image" src="https://github.com/user-attachments/assets/6ff0f869-a17c-4b89-8d9f-5861634d49eb" />
 
+Con estos resultados se puede concluir que el modelo presenta un rendimiento sobresaliente y consistente. El accuracy de 97.36% refleja una alta capacidad para clasificar correctamente la mayoría de las instancias. Las métricas macro (precisión, recall y F1 cercanas al 97%) muestran que el desempeño se mantiene equilibrado entre todas las clases. Por otro lado, las métricas ponderadas (weighted) confirman que el modelo mantiene este buen desempeño considerando la proporción de cada clase en los datos. En conjunto, estas métricas sugieren que el modelo no solo es preciso, sino también justo y generalizable, lo que lo convierte en una opción sólida para la clasificación en este problema.
 
 ## 3.4 **LinearSVC** – trabajado por Juan Hernández.
 
 Es un modelo de clasificación basado en las máquinas de vectores de soporte (SVM) que busca encontrar un hiperplano lineal óptimo que separe las clases en los datos. Su objetivo es maximizar el margen, es decir, la distancia entre el hiperplano y los puntos más cercanos de cada clase (llamados vectores de soporte). Al enfocarse en un límite de decisión lineal, es eficiente en problemas de alta dimensionalidad como el procesamiento de texto, y permite manejar datos desbalanceados mediante el uso de pesos en las clases.
 
+| Elemento                 | Detalle                                                                 |
+|---------------------------|-------------------------------------------------------------------------|
+| Modelo seleccionado       | LinearSVC(C=1, class_weight='balanced', random_state=42)                |
+| Mejores parámetros        | {'clf__C': 1, 'clf__class_weight': 'balanced'}                          |
+| Mejor F1-macro en CV      | 0.9796981886367518                                                      |
+
+Resultados de predicciones con los datos de test:
+
+| Métrica              | Valor              |
+|----------------------|--------------------|
+| Accuracy             | 0.966996699669967  |
+| Precision (Macro)    | 0.9637783410027801 |
+| Precision (Weighted) | 0.9669615796782439 |
+| Recall (Macro)       | 0.9594080687830688 |
+| Recall (Weighted)    | 0.966996699669967  |
+| F1 (Macro)           | 0.9614868802930822 |
+| F1 (Weighted)        | 0.9669006009935848 |
+
+
 <img width="643" height="527" alt="image" src="https://github.com/user-attachments/assets/a2423aed-cd44-4eae-9240-e1adea63056a" />
+
+El modelo alcanza un accuracy cercano al 97%, lo que indica un desempeño global muy alto en la clasificación. Además, las métricas macro (precision, recall y F1 alrededor del 96%) muestran que el modelo mantiene un rendimiento equilibrado entre las diferentes clases, sin favorecer de manera significativa a alguna en particular. Por su parte, las métricas weighted confirman que el buen desempeño también se sostiene considerando el desbalance de clases en el dataset. En conjunto, estos resultados sugieren que el modelo generaliza bien y es confiable para la tarea de clasificación en este problema.
 
 ---
 
