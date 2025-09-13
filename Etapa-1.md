@@ -12,7 +12,7 @@
 
 ## 2.1 Entendimiento
 
-El dataset de entrenamiento cuenta con 2424 filas y 2 columnas. Las columnas tienen el nombre de textos y labels, representando opinión y categoría. Cada fila es una opinión, por lo que hay 2424 opiniones. Respecto a la categoria, esta es un número del 1 al 4 (sin incluir el 2), que representa:
+El dataset de entrenamiento cuenta con 2424 filas y 2 columnas. Las columnas tienen el nombre de textos y labels, representando noticia y categoría. Cada fila es una , por lo que hay 2424 noticias. Respecto a la categoria, esta es un número del 1 al 4 (sin incluir el 2), que representa:
 | Categoría - ODS | Descripción             |
 |-----|------------------------|
 | 1   | Fin de la pobreza       |
@@ -20,13 +20,13 @@ El dataset de entrenamiento cuenta con 2424 filas y 2 columnas. Las columnas tie
 | 4   | Educación de calidad    |
 
 
-El dataset contiene opiniones ciudadanas con etiquetas correspondientes a los ODS. Se realizaron las siguientes acciones.
+El dataset contiene noticias con etiquetas correspondientes a los ODS. Se realizaron las siguientes acciones.
 
 <img width="595" height="413" alt="image" src="https://github.com/user-attachments/assets/e4ab86d7-0952-41b2-9422-ff3f05ee1476" />
 
-Hay una desproporción muy grande en las opiniones de la categoría 'Fin de la pobreza'. Puede que ciertos modelos prefieran predecir optando más por 'Educación de calidad' y 'Salud y bienestar' que por 'Fin de la pobreza' solo por tener menos registros.
+Hay una desproporción muy grande en las noticias de la categoría 'Fin de la pobreza'. Puede que ciertos modelos prefieran predecir optando más por 'Educación de calidad' y 'Salud y bienestar' que por 'Fin de la pobreza' solo por tener menos registros.
 
-En el dataset no hay opiniones nulas ni repetidas, por lo que, no fue necesario realizar procesos de imputación ni eliminación de registros.
+En el dataset no hay noticias nulas ni repetidas, por lo que, no fue necesario realizar procesos de imputación ni eliminación de registros.
 
 En el dataset, la longitud de los textos se distribuyen así:
 
@@ -35,9 +35,9 @@ En el dataset, la longitud de los textos se distribuyen así:
 El texto más corto en términos de longitud es de 303 caracteres, es este:
 - En 2014, Bután fue testigo del mayor número de casos de drogas jamás registrado por las autoridades (644 casos). La gran mayoría (90%) estaban relacionados con la posesión de sustancias controladas. El cannabis, que además de cultivarse también crecía en estado salvaje, fue la droga de abuso más común.
 
-Según [help.imbd.com](https://help.imdb.com/article/contribution/contribution-information/user-review-guidelines/GABTWSNLDNFLPRRH?utm_source=chatgpt.com#) "La longitud mínima de las reseñas es de 300 caracteres para garantizar el mayor valor para nuestros usuarios". En este caso no hay opiniones con menos de 300 caracteres. Por lo que no se hace eliminación de opiniones.
+Según [help.imbd.com](https://help.imdb.com/article/contribution/contribution-information/user-review-guidelines/GABTWSNLDNFLPRRH?utm_source=chatgpt.com#) "La longitud mínima de las reseñas es de 300 caracteres para garantizar el mayor valor para nuestros usuarios". En este caso no hay noticias con menos de 300 caracteres. Por lo que no se hace eliminación de noticias.
 
-El filtrado por longitud de opiniones no se realiza porque la extensión de un comentario no determina su calidad ni relevancia; de hecho, reseñas breves pueden aportar información clara y valiosa, mientras que textos extensos pueden ser redundantes o irrelevantes. Además, aplicar este criterio introduce un sesgo al favorecer ciertos estilos de escritura y puede llevar a la pérdida de información significativa.
+El filtrado por longitud de noticias no se realiza porque la extensión de un comentario no determina su calidad ni relevancia; de hecho, reseñas breves pueden aportar información clara y valiosa, mientras que textos extensos pueden ser redundantes o irrelevantes. Además, aplicar este criterio introduce un sesgo al favorecer ciertos estilos de escritura y puede llevar a la pérdida de información significativa.
 
 Top 10 palabras más comunes por categoría:
 
@@ -50,7 +50,7 @@ Se nota que las palabras más frecuentes de cada categoria están fuertemente re
 
 ## 2.2 Limpieza
 
-Para la limpieza, se utilizó la libreria [nltk](https://www.nltk.org/) (Natural Language Toolkit). Una versión anterior de la limpieza se hizo utilizando [spaCy](https://spacy.io/), pero se decidió dejar nltk porque, además de ofrecer una amplia colección de herramientas básicas y corpus integrados que facilitan el preprocesamiento, en las pruebas realizadas se obtuvieron mejores ajustes y resultados más consistentes en el análisis de las opiniones.
+Para la limpieza, se utilizó la libreria [nltk](https://www.nltk.org/) (Natural Language Toolkit). Una versión anterior de la limpieza se hizo utilizando [spaCy](https://spacy.io/), pero se decidió dejar nltk porque, además de ofrecer una amplia colección de herramientas básicas y corpus integrados que facilitan el preprocesamiento, en las pruebas realizadas se obtuvieron mejores ajustes y resultados más consistentes en el análisis de las noticias.
 
 La función limpiar_texto transforma un texto en minúsculas, elimina signos de puntuación, números y caracteres especiales, luego lo divide en tokens. Posteriormente, descarta las stopwords en español y aplica un proceso de normalización que combina stemming y lematización para reducir las palabras a su raíz o forma base. Finalmente, une los tokens resultantes en una cadena de texto limpia y lista para su análisis.
 
@@ -248,7 +248,7 @@ Y también midió algunas estadísticas en base a sus resultados:
 | Educación de calidad | 0.964    | El modelo se desempeñó de manera excepcional en esta categoría, logrando un alto F1-score. Solo un artículo fue incorrectamente clasificado como educación cuando en realidad era sobre salud, y dos artículos de salud fueron incorrectamente clasificados como educación. |
 
 
-Nota: Al ser un modelo de IA, puede cometer errores, por lo que estos resultados no son fiables frente a la clasificación real de las noticias. Se envió el promt para tener una opinión de la clasificación hecha con el modelo elejido.
+Nota: Al ser un modelo de IA, puede cometer errores, por lo que estos resultados no son fiables frente a la clasificación real de las noticias. Se envió el promt para tener una opinión de la clasificación hecha con el modelo elegido.
 
 ## 4.4 Video
 
