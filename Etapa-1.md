@@ -1,4 +1,7 @@
 
+# 0. Notebook:
+[Jupyter Notebook](https://github.com/JFH000/proyecto1-bi/blob/main/etapa1/entendimiento%20de%20datos.ipynb) ejecutado con todos los pasos descritos con poca explicación (la explicación se encuentra a lo largo de esta wiki).
+
 # 1. Documentación del proceso de aprendizaje automático
 
 [PDF Canvas](https://github.com/JFH000/proyecto1-bi/blob/main/docs/canvas.pdf)
@@ -63,8 +66,10 @@ Este texto al no contener stopwords, signos, ... Queda listo para que un modelo 
 Se entrenaron 4 modelos de clasificación supervisada:
 
 ## 3.1 **KNN** – trabajado por {{nombre_integrante}}.
+{{}}
 
 ## 3.2 **Random Forest** – trabajado por {{nombre_integrante}}.
+{{}}
 
 ## 3.3 **Logistic Regresion** – trabajado por Juan Hernández
 
@@ -182,7 +187,8 @@ Nota: Al ser un modelo de IA, puede cometer errores, por lo que estos resultados
 
 ## 5.5 Retos enfrentados: {{descripcion_retos}}
 
-## 5.6 Uso de IA generativa: Se utilizó IA Generativa para:
+## 5.6 Uso de IA generativa: 
+Se utilizó IA Generativa para:
 - Apoyo en la redacción de decisiones
 - Escritura de tablas en Markdown
 - Entender parámetros de modelos utilizados
