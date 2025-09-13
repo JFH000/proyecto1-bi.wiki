@@ -274,11 +274,27 @@ https://github.com/user-attachments/assets/994172a1-0fe7-49bd-848b-48cf6ae52de3
 ## 5.2 Distribución de tareas:  
   Cada integrante se encargó de al menos un modelo, además de participar en limpieza de datos y documentación.
 
-## 5.3 Horas dedicadas: {{detalle_horas}}
+  - David Elias Forero Cobos se encargó del modelo Random Forest.
+  - Juan Felipe Hernández Páez se encargó del modelo Logistic Regression y Linear SVG.
+  - Jerónimo Arnulfo Pineda Cano se encargó del modelo KNN.
 
-## 5.4 Distribución de puntos (100): {{distribucion_puntos}}
+La limpieza de datos fue realizada en conjunto.
 
-## 5.5 Retos enfrentados: {{descripcion_retos}}
+## 5.3 Horas dedicadas:
+
+  - David Elias Forero Cobos tuvo un promedio de 3 horas semanales dedicadas al proyecto.
+  - Juan Felipe Hernández Páez tuvo un promedio de 4 horas semanales dedicadas al proyecto.
+  - Jerónimo Arnulfo Pineda Cano tuvo un promedio de 3 horas semanales dedicadas al proyecto.
+
+## 5.4 Distribución de puntos (100):
+
+  - David Elias Forero Cobos = 33
+  - Juan Felipe Hernández Páez = 34
+  - Jerónimo Arnulfo Pineda Cano = 33
+
+## 5.5 Retos enfrentados:
+
+Como equipo, nuestro principal reto fue definir qué modelos y herramientas podrían ser mejores para ayudarnos a alcanzar los objetivos de nuestro cliente.
 
 ## 5.6 Uso de IA generativa: 
 Se utilizó IA Generativa para:
