@@ -16,13 +16,27 @@ El dataset contiene opiniones ciudadanas con etiquetas correspondientes a los OD
 
 En el dataset no hay datos nulos ni repetidos, por lo que, no fue necesario realizar procesos de imputación ni eliminación de registros.
 
-Para la limpieza
+En el dataset, la longitud de los textos se distribuyen así:
 
-- Análisis exploratorio inicial para detectar desbalance de clases.
-- Limpieza de datos eliminando caracteres especiales y valores nulos.
-- Tokenización, eliminación de stopwords en español, y lematización.
-- Vectorización con TF-IDF para representar los textos como vectores numéricos.
+<img width="571" height="455" alt="image" src="https://github.com/user-attachments/assets/a93d0ead-c466-4898-8413-ec0e0b8daf9d" />
 
+El texto más corto en términos de longitud es de 303 caracteres, es este:
+- En 2014, Bután fue testigo del mayor número de casos de drogas jamás registrado por las autoridades (644 casos). La gran mayoría (90%) estaban relacionados con la posesión de sustancias controladas. El cannabis, que además de cultivarse también crecía en estado salvaje, fue la droga de abuso más común.
+
+Según [help.imbd.com](https://help.imdb.com/article/contribution/contribution-information/user-review-guidelines/GABTWSNLDNFLPRRH?utm_source=chatgpt.com#) "La longitud mínima de las reseñas es de 300 caracteres para garantizar el mayor valor para nuestros usuarios". En este caso no hay opiniones con menos de 300 caracteres. Por lo que no se hace eliminación de opiniones.
+
+El filtrado por longitud de opiniones no se realiza porque la extensión de un comentario no determina su calidad ni relevancia; de hecho, reseñas breves pueden aportar información clara y valiosa, mientras que textos extensos pueden ser redundantes o irrelevantes. Además, aplicar este criterio introduce un sesgo al favorecer ciertos estilos de escritura y puede llevar a la pérdida de información significativa.
+
+### 2.2 Limpieza
+
+Para la limpieza, se utilizó la libreria [nltk](https://www.nltk.org/) (Natural Language Toolkit). Una versión anterior de la limpieza se hizo utilizando [spaCy](https://spacy.io/), pero se decidió dejar nltk porque, además de ofrecer una amplia colección de herramientas básicas y corpus integrados que facilitan el preprocesamiento, en las pruebas realizadas se obtuvieron mejores ajustes y resultados más consistentes en el análisis de las opiniones.
+
+La función limpiar_texto transforma un texto en minúsculas, elimina signos de puntuación, números y caracteres especiales, luego lo divide en tokens. Posteriormente, descarta las stopwords en español y aplica un proceso de normalización que combina stemming y lematización para reducir las palabras a su raíz o forma base. Finalmente, une los tokens resultantes en una cadena de texto limpia y lista para su análisis.
+
+Por ejemplo, el texto más corto mencionado en el punto 2.1, limpio, quedaría:
+- butan testig mayor numer ca drog jamas registr autor ca gran mayor relacion posesion sustanci control cannabis ademas cultiv crec salvaj drog abus comun
+
+Este texto al no contener stopwords, signos, ..., queda listo para que un modelo pueda entenderlo y empezar a relacionar palabras
 ---
 
 ## 3. Modelado y evaluación
@@ -37,11 +51,14 @@ Se entrenaron 4 modelos de clasificación supervisada:
 
 Es un modelo de clasificación supervisada que se utiliza para predecir la probabilidad de que una observación pertenezca a una clase determinada. A diferencia de la regresión lineal, en lugar de predecir valores continuos, aplica la función sigmoide (logística) para transformar una combinación lineal de las variables de entrada en un valor entre 0 y 1, interpretado como probabilidad. Con un umbral (por ejemplo 0.5), se decide la clase final. Es ampliamente usada por su simplicidad, eficiencia y porque permite interpretar fácilmente la importancia de cada variable en la predicción.
 
+<img width="643" height="527" alt="image" src="https://github.com/user-attachments/assets/58c9c8f0-6efe-4b6b-9d0b-0bbe089ee5c1" />
+
+
 ### 4. **LinearSVC** – trabajado por Juan Hernández.
 
 Es un modelo de clasificación basado en las máquinas de vectores de soporte (SVM) que busca encontrar un hiperplano lineal óptimo que separe las clases en los datos. Su objetivo es maximizar el margen, es decir, la distancia entre el hiperplano y los puntos más cercanos de cada clase (llamados vectores de soporte). Al enfocarse en un límite de decisión lineal, es eficiente en problemas de alta dimensionalidad como el procesamiento de texto, y permite manejar datos desbalanceados mediante el uso de pesos en las clases.
 
-<img width="643" height="527" alt="image" src="https://github.com/user-attachments/assets/55cb8224-2032-425e-98a7-716d7e66a8f8" />
+<img width="643" height="527" alt="image" src="https://github.com/user-attachments/assets/67f0fbec-a315-4b47-beee-2b7d46527036" />
 
 ---
 
