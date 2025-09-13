@@ -9,13 +9,21 @@
 
 ## 2.1 Entendimiento
 
-El dataset de entrenamiento cuenta con 2424 filas y 2 columnas. Las columnas tienen el nombre de textos y labels, representando opinión y categoría. Cada fila es una opinión, por lo que hay 2424 opiniones.
+El dataset de entrenamiento cuenta con 2424 filas y 2 columnas. Las columnas tienen el nombre de textos y labels, representando opinión y categoría. Cada fila es una opinión, por lo que hay 2424 opiniones. Respecto a la categoria, esta es un número del 1 al 4 (sin incluir el 2), que representa:
+| Categoría - ODS | Descripción             |
+|-----|------------------------|
+| 1   | Fin de la pobreza       |
+| 3   | Salud y bienestar       |
+| 4   | Educación de calidad    |
+
 
 El dataset contiene opiniones ciudadanas con etiquetas correspondientes a los ODS. Se realizaron las siguientes acciones.
 
 <img width="595" height="413" alt="image" src="https://github.com/user-attachments/assets/e4ab86d7-0952-41b2-9422-ff3f05ee1476" />
 
-En el dataset no hay datos nulos ni repetidos, por lo que, no fue necesario realizar procesos de imputación ni eliminación de registros.
+Hay una desproporción muy grande en las opiniones de la categoría 'Fin de la pobreza'. Puede que ciertos modelos prefieran predecir optando más por 'Educación de calidad' y 'Salud y bienestar' que por 'Fin de la pobreza' solo por tener menos registros.
+
+En el dataset no hay opiniones nulas ni repetidas, por lo que, no fue necesario realizar procesos de imputación ni eliminación de registros.
 
 En el dataset, la longitud de los textos se distribuyen así:
 
@@ -97,10 +105,8 @@ Se utilizó un pipeline con los 4 modelos expuestos anteriormente (MultinomialNB
 | 10 | 0.9760774096007335 | 0.0069908762632192555 | {'clf': LogisticRegression(max_iter=1000, random_state=42), 'clf__C': 1, 'clf__class_weight': 'balanced', 'clf__penalty': 'l2'} |
 
 **Mejor Fit**
-| Paso           | Modelo / Parámetro                    | Valor                             |
+| Paso           | Parámetro                    | Valor                             |
 |----------------|-------------------------------------|----------------------------------|
-| Vectorización  | TfidfVectorizer                      | -                                |
-| Clasificador   | LinearSVC                            | C=1, class_weight='balanced', random_state=42 |
 | Mejor parámetro| clf                                  | LinearSVC(random_state=42)       |
 | Mejor parámetro| clf__C                               | 1                                |
 | Mejor parámetro| clf__class_weight                    | 'balanced'                       |
