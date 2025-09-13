@@ -15,7 +15,7 @@ El objetivo de este trabajo es clasificar automáticamente opiniones ciudadanas 
 ## Integrantes del grupo
 | Nombre   | Código| Correo |
 |----------|-----|---|
-| Nombre 1 | | |
+| Jerónimo A. Pineda Cano | 202212778| ja.pinedac1@uniandes.edu.co|
 | Nombre 2 | | |
 | Juan Felipe Hernández | 202310576 | jf.hernandezp1@uniandes.edu.co|
 
