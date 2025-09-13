@@ -16,7 +16,7 @@ El objetivo de este trabajo es clasificar automáticamente opiniones ciudadanas 
 | Nombre   | Código| Correo |
 |----------|-----|---|
 | Jerónimo A. Pineda Cano | 202212778| ja.pinedac1@uniandes.edu.co|
-| Nombre 2 | | |
+| David Elias Fororo Cobos | 202310499 | de.foreroc1@uniandes.edu.co |
 | Juan Felipe Hernández | 202310576 | jf.hernandezp1@uniandes.edu.co|
 
 
