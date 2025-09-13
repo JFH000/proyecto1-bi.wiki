@@ -9,6 +9,8 @@
 
 ## 2.1 Entendimiento
 
+El dataset cuenta con 2424 filas y 2 columnas. Las columnas tienen el nombre de textos y labels, representando opinión y categoría. Cada fila es una opinión, por lo que hay 2424 opiniones.
+
 El dataset contiene opiniones ciudadanas con etiquetas correspondientes a los ODS. Se realizaron las siguientes acciones.
 
 <img width="595" height="413" alt="image" src="https://github.com/user-attachments/assets/e4ab86d7-0952-41b2-9422-ff3f05ee1476" />
