@@ -1,7 +1,7 @@
 # Proyecto 1 – Analítica de Textos
 
 Bienvenido a la wiki de nuestro proyecto del curso **ISIS-3301 – Inteligencia de Negocios**.  
-El objetivo de este trabajo es **clasificar automáticamente opiniones ciudadanas en relación con los Objetivos de Desarrollo Sostenible (ODS) 1, 3 y 4**, apoyando la toma de decisiones en políticas públicas.
+El objetivo de este trabajo es clasificar automáticamente opiniones ciudadanas en relación con los Objetivos de Desarrollo Sostenible (ODS) 1, 3 y 4, apoyando la toma de decisiones en políticas públicas.
 
 ---
 
@@ -13,9 +13,12 @@ El objetivo de este trabajo es **clasificar automáticamente opiniones ciudadana
 ---
 
 ## Integrantes del grupo
-- Nombre 1 – Rol  
-- Nombre 2 – Rol  
-- Nombre 3 – Rol  
+| Nombre   | Código| Correo |
+|----------|-----|---|
+| Nombre 1 | | |
+| Nombre 2 | | |
+| Juan Felipe Hernández | 202310576 | jf.hernandezp1@uniandes.edu.co|
+
 
 ---
 
