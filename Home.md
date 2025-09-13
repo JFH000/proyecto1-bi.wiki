@@ -47,12 +47,6 @@ Puedes acceder al código fuente del proyecto en el siguiente enlace:
 
 ---
 
-##  Videos
-- Video Etapa 1: [Enlace aquí]  
-- Video Etapa 2: [Enlace aquí]  
-
----
-
 ## Referencias
 - [Objetivos de Desarrollo Sostenible – ONU](https://www.un.org/sustainabledevelopment/es/objetivos-de-desarrollo-sostenible/)  
 
