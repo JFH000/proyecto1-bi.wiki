@@ -137,6 +137,26 @@ Comparando estos gráficos de barra con los hechos en el punto 2.1, se nota que 
 
 ## 4.3 Datos de prueba compartidos
 
+[Excel con la predicción del archivo 'Datos_proyecto.xlsx'](https://github.com/JFH000/proyecto1-bi/blob/main/data/datos_clasificados.xlsx)
+
+Se utilizó Gemini para encontrar posibles errores en la predicción. Estas fueron algunas de las clasificaciones erróneas:
+
+| Noticia | Categoría Predicha (Modelo) | Categoría Correcta Sugerida | ¿Predicción Correcta? |
+|---------|----------------------------|-----------------------------|----------------------|
+| "Tenga en cuenta que todos los programas antipobreza tienen condiciones, incluso aquellos caracterizados como 'incondicionales'. Nuestro enfoque está en las condiciones de comportamiento vinculadas a los programas antipobreza. Las condiciones más utilizadas son aquellas que incentivan la creación de activos físicos (generalmente a nivel comunitario) o la acumulación de capital humano en términos de educación o salud." | Salud y bienestar | Fin de la pobreza | ❌ Incorrecta |
+| "Los recursos aún son limitados en este sector. Los servicios privados con fines de lucro y comunitarios (religiosos y seculares) son los principales proveedores directos de jardines de infancia y grupos de juego. A pesar del crecimiento significativo en este sector, todavía hay una serie de desafíos para la provisión de un servicio más universal y consistente para los niños en edad preescolar." | Salud y bienestar | Educación de calidad | ❌ Incorrecta |
+| "Los enfoques comunitarios de la medicina y la educación médica también beneficiarían a la región y mejorarían los resultados de aprendizaje de los estudiantes. Los estudiantes de medicina pasarán mucho menos tiempo en los hospitales y mucho más tiempo en las comunidades. Los estudiantes aprenderán desde una etapa temprana a trabajar en equipos multidisciplinarios junto a enfermeras, trabajadores sociales, psicólogos y otros profesionales de la salud afines." | Educación de calidad | Salud y bienestar | ❌ Incorrecta |
+| "También se espera que las escuelas promuevan una buena salud mental para los alumnos..." | Educación de calidad | Salud y bienestar | ❌ Incorrecta |
+
+Y también midió algunas estadísticas en base a sus resultados:
+| Categoría            | F1-score | Análisis |
+|----------------------|----------|----------|
+| Fin de la pobreza    | 0.973    | El modelo tuvo un excelente rendimiento en esta categoría, con un solo error de clasificación. |
+| Salud y bienestar    | 0.919    | El modelo tuvo un rendimiento muy sólido, aunque mostró cierta confusión con otras categorías, especialmente al confundir un artículo sobre educación con uno de salud y viceversa. |
+| Educación de calidad | 0.964    | El modelo se desempeñó de manera excepcional en esta categoría, logrando un alto F1-score. Solo un artículo fue incorrectamente clasificado como educación cuando en realidad era sobre salud, y dos artículos de salud fueron incorrectamente clasificados como educación. |
+
+
+Nota: Al ser un modelo de IA, puede cometer errores, por lo que estos resultados no son fiables frente a la clasificación real de las noticias. Se envió el promt para tener una opinión de la clasificación hecha con el modelo elejido.
 
 ## 4.4 Video
 
@@ -162,6 +182,10 @@ Comparando estos gráficos de barra con los hechos en el punto 2.1, se nota que 
 
 ## 5.5 Retos enfrentados: {{descripcion_retos}}
 
-## 5.6 Uso de IA generativa: apoyo en redacción de entregables y estructuración de reportes técnicos.
-
+## 5.6 Uso de IA generativa: Se utilizó IA Generativa para:
+- Apoyo en la redacción de decisiones
+- Escritura de tablas en Markdown
+- Entender parámetros de modelos utilizados
+- Evaluación de predicciones (punto 4.3)
+- Aprender y aplicar buenas prácticas de la ciencia de datos
 ---
