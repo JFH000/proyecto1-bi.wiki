@@ -181,6 +181,8 @@ El modelo alcanza un accuracy cercano al 97%, lo que indica un desempeño global
 
 En este caso, la selección del mejor modelo se realizará con base en el F1-score macro, métrica que permite evaluar el desempeño de manera equilibrada en contextos de clasificación multiclase o con clases desbalanceadas. A diferencia de la exactitud (accuracy), que puede verse sesgada por la clase mayoritaria, el F1-score macro calcula el F1-score de cada clase de forma independiente y luego obtiene su promedio, dándole la misma importancia a todas las clases sin considerar su tamaño. De esta manera, el modelo elegido será aquel que presente el mayor promedio del F1-score macro en los distintos pliegues de la validación cruzada (mean_test_score), lo que garantiza una evaluación más justa y representativa del rendimiento general.
 
+### 4.1.2 Ejecución de fits de modelos
+
 Se utilizó un pipeline con los 4 modelos expuestos anteriormente (LinearSVC, LogisticRegression, KNeighborsClassifier y RandomForestClassifier) y otros 2 (MultinomialNB y DecisionTreeClassifier). Utilizando un GridSearchCV, los modelos se evaluaron con diferentes parámetros sumando en total 565 fits, obteniendo este top 10 fits organizados por mean_test_score:
 
 | rank_test_score | mean_test_score | std_test_score | params |
@@ -196,6 +198,8 @@ Se utilizó un pipeline con los 4 modelos expuestos anteriormente (LinearSVC, Lo
 | 8  | 0.9761328463341503 | 0.0040071027767905444 | {'clf': LinearSVC(random_state=42), 'clf__C': 10, 'clf__class_weight': 'balanced'} |
 | 10 | 0.9760774096007335 | 0.0069908762632192555 | {'clf': LogisticRegression(max_iter=1000, random_state=42), 'clf__C': 1, 'clf__class_weight': 'balanced', 'clf__penalty': 'l2'} |
 
+### 4.1.3 Mejor fit
+
 **Mejor Fit**
 | Paso           | Parámetro                    | Valor                             |
 |----------------|-------------------------------------|----------------------------------|
@@ -210,6 +214,8 @@ Se utilizó un pipeline con los 4 modelos expuestos anteriormente (LinearSVC, Lo
 | F1-macro (train) | 1.0              |
 | F1-macro (CV mean)| 0.9796981886367518 |
 | F1-macro (test)  | 0.9614868802930822 |
+
+### 4.1.4 Análisis de resultados
 
 La diferencia entre train (1.0) y test (0.96) indica que el modelo memoriza parcialmente los datos de entrenamiento, lo cual es normal debido a que los textos presentan palabras comunes muy distintivas (en el punto 4.2 se verá el peso que le da el modelo a las palabras más comunes)
 
