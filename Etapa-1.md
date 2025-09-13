@@ -266,10 +266,10 @@ https://github.com/user-attachments/assets/994172a1-0fe7-49bd-848b-48cf6ae52de3
 
 ## 5.1 Roles desempeñados:
 
-  - Líder de proyecto: {{nombre}}
-  - Líder de negocio: {{nombre}}
-  - Líder de datos: {{nombre}}
-  - Líder de analítica: {{nombre}}
+  - Líder de proyecto: Juan Felipe Hernández Páez
+  - Líder de negocio: Jerónimo Arnulfo Pineda Cano
+  - Líder de datos: David Elias Forero Cobos
+  - Líder de analítica: Juan Felipe Hernández Páez
 
 ## 5.2 Distribución de tareas:  
   Cada integrante se encargó de al menos un modelo, además de participar en limpieza de datos y documentación.
