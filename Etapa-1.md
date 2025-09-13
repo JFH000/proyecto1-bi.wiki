@@ -239,7 +239,7 @@ Comparando estos gráficos de barra con los hechos en el punto 2.1, se nota que 
 
 Se utilizó Gemini para encontrar posibles errores en la predicción. Estas fueron algunas de las clasificaciones erróneas:
 
-| Noticia | Categoría Predicha (Modelo) | Categoría Correcta Sugerida | ¿Predicción Correcta? |
+| Noticia | Categoría Predicha (LinearSVC) | Categoría Correcta (Gemini)| ¿Predicción Correcta? |
 |---------|----------------------------|-----------------------------|----------------------|
 | "Tenga en cuenta que todos los programas antipobreza tienen condiciones, incluso aquellos caracterizados como 'incondicionales'. Nuestro enfoque está en las condiciones de comportamiento vinculadas a los programas antipobreza. Las condiciones más utilizadas son aquellas que incentivan la creación de activos físicos (generalmente a nivel comunitario) o la acumulación de capital humano en términos de educación o salud." | Salud y bienestar | Fin de la pobreza | ❌ Incorrecta |
 | "Los recursos aún son limitados en este sector. Los servicios privados con fines de lucro y comunitarios (religiosos y seculares) son los principales proveedores directos de jardines de infancia y grupos de juego. A pesar del crecimiento significativo en este sector, todavía hay una serie de desafíos para la provisión de un servicio más universal y consistente para los niños en edad preescolar." | Salud y bienestar | Educación de calidad | ❌ Incorrecta |
