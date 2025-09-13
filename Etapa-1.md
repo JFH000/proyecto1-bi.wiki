@@ -9,7 +9,7 @@
 
 ## 2.1 Entendimiento
 
-El dataset cuenta con 2424 filas y 2 columnas. Las columnas tienen el nombre de textos y labels, representando opinión y categoría. Cada fila es una opinión, por lo que hay 2424 opiniones.
+El dataset de entrenamiento cuenta con 2424 filas y 2 columnas. Las columnas tienen el nombre de textos y labels, representando opinión y categoría. Cada fila es una opinión, por lo que hay 2424 opiniones.
 
 El dataset contiene opiniones ciudadanas con etiquetas correspondientes a los ODS. Se realizaron las siguientes acciones.
 
