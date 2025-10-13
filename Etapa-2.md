@@ -1,4 +1,4 @@
-# Etapa 2: Automatización y Uso de Modelos de Analítica de Textos
+# Automatización y Uso de Modelos de Analítica de Textos
 
 ## Resumen Ejecutivo
 
