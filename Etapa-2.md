@@ -280,6 +280,9 @@ docker-compose up --build -d
 - **Containerización**: Despliegue reproducible
 - **Documentación**: READMEs técnicos
 
+### 7.4 Video
+- [Video en YouTube](https://youtu.be/E9_rcNXuPs0)
+
 ---
 
 ## 8. Conclusión
