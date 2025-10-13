@@ -53,7 +53,9 @@ variando contextos (urbano/rural). TODAS diferentes.
 **Impacto**: Reducción significativa del sesgo hacia clases mayoritarias, especialmente en Recall (+3.0 ptos).
 
 ### 1.4 Notebook
+
 [Notebook ejecutado](https://github.com/JFH000/proyecto1-bi/blob/main/etapa2/aumentado_datos_y_reentrenamiento.ipynb)
+
 ---
 
 ## 2. API REST y Automatización
